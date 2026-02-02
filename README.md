@@ -1,7 +1,3 @@
-<a href="https://github.com/layereight/MFRC522-trigger/actions">
-  <img alt="GitHub Actions status" src="https://github.com/layereight/MFRC522-trigger/workflows/test/badge.svg" />
-</a>
-
 # MFRC522-trigger
 
 * trigger arbitrary action when the MFRC522 detects an NFC tag
@@ -24,7 +20,7 @@
 ```
 $ sudo apt-get update
 $ sudo apt-get install build-essential vim git python3 python3-pip python3-dev liblgpio-dev
-$ git clone https://github.com/layereight/MFRC522-trigger.git
+$ git clone <repository-url>
 $ sudo pip3 install --no-deps -r MFRC522-trigger/requirements.txt
 ```
 * edit Raspberry Pi's */boot/config.txt*: `$ sudo vi /boot/config.txt`
@@ -35,7 +31,7 @@ dtoverlay=pi3-disable-bt
 enable_uart=1
 ```
 * reboot: `sudo reboot`
-* copy MFRC522-trigger's sample config file: `cp ~/devel/MFRC522-trigger/config.sample.json ~/devel/MFRC522-trigger/config.json`
+* copy MFRC522-trigger's sample config file: `cp ~/MFRC522-trigger/config.sample.json ~/MFRC522-trigger/config.json`
 * configure MFRC522-trigger config file `MFRC522-trigger/config.json`
 * run `MFRC522-trigger/MFRC522-trigger.py`
 
@@ -46,16 +42,16 @@ enable_uart=1
 * Ansible is an automation tool, if you wanna know more about it have a look at 
   https://docs.ansible.com/ansible/latest/index.html
 * install Ansible on your local machine https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html
-* on your local machine clone the repo https://github.com/layereight/MFRC522-trigger
+* on your local machine clone this repository
 ```
-$ git clone https://github.com/layereight/MFRC522-trigger.git
+$ git clone <repository-url>
 $ cd MFRC522-trigger/ansible
 $ vi inventory
 ```
-* replace the contents of the file *inventory* to point to your music box (e.g. my_raspi_host)
+* replace the contents of the file *inventory* to point to your Raspberry Pi
 ```
 [my_pi]
-my_raspi_host ansible_host=192.168.1.100 ansible_user=pi ansible_ssh_pass=raspberry
+your_pi_hostname ansible_host=<your-pi-ip-address> ansible_user=<your-ssh-user>
 ```
 * execute the ansible playbook, it runs for roughly 10 minutes, so go grab a coffee ;-)
 ```
@@ -64,55 +60,55 @@ $ ansible-playbook -i inventory MFRC522-trigger.yml
 PLAY [Install prerequisite software] ************************************************
 
 TASK [Install prerequisite debian packages] *****************************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 TASK [Install pip requirements file] ************************************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 TASK [Install prerequisite pip packages] ********************************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 PLAY [Prepare Raspberry Pi's /boot/config.txt] **************************************
 
 TASK [Alter /boot/config.txt] *******************************************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 TASK [Reboot the machine when /boot/config.txt was changed] *************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 PLAY [Clone MFRC522-trigger from github] ********************************************
 
 TASK [Create devel directory] *******************************************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 TASK [Clone MFRC522-trigger from github] ********************************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 TASK [Copy config.json from sample file] ********************************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 PLAY [Install MFRC522-trigger as systemd service] ***********************************
 
 TASK [systemd : Copy custom systemd service file] ***********************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 TASK [systemd : Enable custom systemd service] **************************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 TASK [systemd : Copy custom systemd service file] ***********************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 TASK [systemd : Enable custom systemd service] **************************************
-changed: [my_raspi_host]
+changed: [your_pi_hostname]
 
 TASK [systemd : Copy custom systemd service file] ***********************************
-skipping: [my_raspi_host]
+skipping: [your_pi_hostname]
 
 TASK [systemd : Enable custom systemd service] **************************************
-skipping: [my_raspi_host]
+skipping: [your_pi_hostname]
 
 PLAY RECAP **************************************************************************
-my_raspi_host : ok=11 changed=11 unreachable=0 failed=0 skipped=2 rescued=0 ignored=0
+your_pi_hostname : ok=11 changed=11 unreachable=0 failed=0 skipped=2 rescued=0 ignored=0
 
 ```
 
